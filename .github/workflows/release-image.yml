@@ -65,7 +65,7 @@ jobs:
       - name: Record digest for chart update
         run: |
           echo "image digest: ${{ steps.push.outputs.digest }}" >> "$GITHUB_STEP_SUMMARY"
-      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac  # v3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab  # v4.1.4
       - name: Sign image (keyless, via GitHub OIDC)
         env:
           IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
